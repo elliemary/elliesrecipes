@@ -2,6 +2,26 @@
 // category must be one of: "main", "side", "dessert"
 const RECIPES = [
   {
+    id: "tashas-filet-mignon",
+    title: "Tasha's Filet Mignon",
+    category: "main",
+    time: "",
+    servings: "",
+    ingredients: [
+      "Filet mignon",
+      "Dale's Seasoning Original Blend Gluten Free marinade",
+      "Adams Reserve Gunpowder rub",
+    ],
+    steps: [
+      "Marinate the filet mignon in Dale's Seasoning in the fridge for 30 minutes to 2 hours.",
+      "Take out of the fridge and pat dry.",
+      "Add Adams Reserve Gunpowder rub to both sides.",
+      "Sear on high in a skillet for about 2 minutes on each side.",
+      "Bake at 400°F for about 8–15 minutes, until the internal temperature reaches 145°F.",
+      "Let rest for 3 minutes.",
+    ],
+  },
+  {
     id: "roasted-parmesan-green-beans",
     title: "Roasted Parmesan Green Beans",
     category: "side",
