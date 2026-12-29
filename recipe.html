@@ -7,12 +7,19 @@
   <title>Recipe</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-recipe">
   <header>
-    <a class="back" href="index.html">&larr; All recipes</a>
-    <h1 id="title"></h1>
-    <p class="recipe-meta" id="meta"></p>
-    <button class="wake" id="wake" hidden>Keep screen on</button>
+    <div class="window win-blue" id="header-win">
+      <div class="titlebar">
+        <a class="back" href="index.html">&larr; All recipes</a>
+        <span class="controls" aria-hidden="true"></span>
+      </div>
+      <div class="window-body">
+        <h1 id="title" style="margin:0;font-size:1.5rem"></h1>
+        <ul class="recipe-meta" id="meta"></ul>
+        <button class="wake" id="wake" hidden>☀ Keep screen on</button>
+      </div>
+    </div>
   </header>
   <main class="recipe" id="content"></main>
 
@@ -34,11 +41,12 @@
       document.title = recipe.title;
       document.getElementById("title").textContent = recipe.title;
       const category = CATEGORIES.find((c) => c.key === recipe.category);
-      document.getElementById("meta").textContent = [
+      document.getElementById("header-win").className = "window win-" + recipe.category;
+      document.getElementById("meta").append(...[
         category && category.label,
         recipe.time,
         recipe.servings && "Serves " + recipe.servings,
-      ].filter(Boolean).join(" · ");
+      ].filter(Boolean).map((t) => el("li", { textContent: t })));
 
       const ingredients = el("ul", { className: "ingredients" });
       (recipe.ingredients || []).forEach((text) => {
@@ -55,12 +63,21 @@
         steps.append(li);
       });
 
+      const win = (title, color, children) => el("section", { className: "window " + color }, [
+        el("div", { className: "titlebar" }, [
+          el("h2", { textContent: title }),
+          el("span", { className: "controls", ariaHidden: "true" }),
+        ]),
+        el("div", { className: "window-body" }, children),
+      ]);
+
       content.append(
-        el("h2", { textContent: "Ingredients" }), ingredients,
-        el("h2", { textContent: "Steps" }),
-        el("p", { className: "hint", textContent: "Tap a step to mark it done." }), steps,
+        win("Ingredients", "win-side", [ingredients]),
+        win("Steps", "win-dessert", [
+          el("p", { className: "hint", textContent: "Tap a step to mark it done." }), steps,
+        ]),
       );
-      if (recipe.notes) content.append(el("h2", { textContent: "Notes" }), el("p", { textContent: recipe.notes }));
+      if (recipe.notes) content.append(win("Notes", "win-orange", [el("p", { style: "margin:0", textContent: recipe.notes })]));
     }
 
     // Keep the phone screen awake while cooking (where supported)
@@ -73,11 +90,11 @@
         try {
           lock = await navigator.wakeLock.request("screen");
           wakeBtn.classList.add("on");
-          wakeBtn.textContent = "Screen staying on";
+          wakeBtn.textContent = "☀ Screen staying on";
           lock.addEventListener("release", () => {
             lock = null;
             wakeBtn.classList.remove("on");
-            wakeBtn.textContent = "Keep screen on";
+            wakeBtn.textContent = "☀ Keep screen on";
           });
         } catch (e) { /* denied, e.g. low battery */ }
       });

@@ -10,11 +10,25 @@
 </head>
 <body>
   <header>
-    <h1>Ellie's Recipes</h1>
-    <input id="search" class="search" type="search" placeholder="Search recipes…" autocomplete="off">
-    <nav class="tabs" id="tabs"></nav>
+    <div class="window win-blue">
+      <div class="titlebar">
+        <h1 class="brand"><span class="daisy">🌼</span> Ellie's Recipes</h1>
+        <span class="controls" aria-hidden="true"></span>
+      </div>
+      <div class="window-body">
+        <label class="search-wrap">
+          <span aria-hidden="true">🔍</span>
+          <input id="search" class="search" type="search" placeholder="Search..." autocomplete="off">
+        </label>
+        <nav class="tabs" id="tabs"></nav>
+      </div>
+    </div>
   </header>
-  <main id="sections"></main>
+  <main>
+    <span class="sparkle" style="right:10px;top:4px" aria-hidden="true">✦</span>
+    <div class="bubble">ALL RECIPES</div>
+    <div id="sections"></div>
+  </main>
 
   <script src="recipes.js"></script>
   <script>
@@ -48,7 +62,13 @@
         });
         if (!items.length) list.append(el("li", { className: "empty", textContent: q ? "No matches" : "No recipes yet" }));
 
-        sections.append(el("section", { id: key }, [el("h2", { textContent: label }), list]));
+        sections.append(el("section", { id: key, className: "window win-" + key }, [
+          el("div", { className: "titlebar" }, [
+            el("h2", { textContent: label }),
+            el("span", { className: "controls", ariaHidden: "true" }),
+          ]),
+          el("div", { className: "window-body" }, [list]),
+        ]));
       });
     }
 
