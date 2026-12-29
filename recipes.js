@@ -2,6 +2,21 @@
 // category must be one of: "main", "side", "dessert"
 const RECIPES = [
   {
+    id: "party-bbq-meatballs",
+    title: "Party BBQ Meatballs",
+    category: "main",
+    time: "2–3 hr",
+    servings: "",
+    ingredients: [
+      "Frozen meatballs",
+      "1/2 bottle BBQ sauce",
+    ],
+    steps: [
+      "Add frozen meatballs and BBQ sauce to the crockpot.",
+      "Cook on high for 2–3 hours.",
+    ],
+  },
+  {
     id: "crockpot-chicken-and-dumplings",
     title: "Crockpot Chicken and Dumplings",
     category: "main",
