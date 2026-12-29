@@ -2,6 +2,30 @@
 // category must be one of: "main", "side", "dessert"
 const RECIPES = [
   {
+    id: "oatmeal-chocolate-chip-cookies",
+    title: "Oatmeal Chocolate Chip Cookies",
+    category: "dessert",
+    time: "11 min bake",
+    servings: "",
+    ingredients: [
+      "3/4 cup Crisco",
+      "3/4 cup brown sugar",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1 tsp salt",
+      "1 tsp baking soda",
+      "1/2 tsp baking powder",
+      "3/4 tsp vanilla extract",
+      "2 1/4 cups flour",
+      "Chocolate chips",
+    ],
+    steps: [
+      "Preheat oven to 350°F.",
+      "Mix all ingredients together.",
+      "Bake for 11 minutes.",
+    ],
+  },
+  {
     id: "tashas-filet-mignon",
     title: "Tasha's Filet Mignon",
     category: "main",
