@@ -2,6 +2,30 @@
 // category must be one of: "main", "side", "dessert"
 const RECIPES = [
   {
+    id: "crockpot-chicken-and-dumplings",
+    title: "Crockpot Chicken and Dumplings",
+    category: "main",
+    time: "7 hr",
+    servings: "",
+    ingredients: [
+      "1 lb boneless skinless chicken breasts or thighs",
+      "1 can (10 oz) cream of chicken",
+      "1 1/2 cups chicken broth",
+      "1 tsp poultry seasoning",
+      "1 dash onion seasoning",
+      "1 dash garlic seasoning",
+      "1/2 package (8 count) refrigerated biscuit dough",
+    ],
+    steps: [
+      "Add all ingredients except the biscuit dough to the slow cooker and stir to combine.",
+      "Cover and cook on low for 6 hours.",
+      "When the chicken is cooked through and tender, use two forks to shred the meat. Stir to combine.",
+      "Open the can of biscuits and press each biscuit flat. Cut the biscuits into narrow strips and add to the slow cooker. Stir to combine.",
+      "Cover and cook on high for 1 hour, or until the biscuits are cooked. They should be light and fluffy when finished.",
+      "Serve immediately.",
+    ],
+  },
+  {
     id: "oatmeal-chocolate-chip-cookies",
     title: "Oatmeal Chocolate Chip Cookies",
     category: "dessert",
