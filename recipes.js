@@ -21,7 +21,7 @@ const RECIPES = [
       "Spread green beans out evenly on a baking sheet.",
       "Bake 15–20 minutes.",
     ],
-    notes: "Source: madetobeamomma.com/roasted-parmesan-green-beans",
+    notes: "Can sub olive oil for butter",
   },
 ];
 
