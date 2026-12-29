@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8553d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Ellie's Recipes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Ellie's Recipes</h1>
+    <input id="search" class="search" type="search" placeholder="Search recipes…" autocomplete="off">
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <main id="sections"></main>
+
+  <script src="recipes.js"></script>
+  <script>
+    const tabs = document.getElementById("tabs");
+    const sections = document.getElementById("sections");
+
+    function el(tag, props = {}, children = []) {
+      const node = Object.assign(document.createElement(tag), props);
+      children.forEach((c) => node.append(c));
+      return node;
+    }
+
+    function render(query = "") {
+      const q = query.trim().toLowerCase();
+      sections.replaceChildren();
+      CATEGORIES.forEach(({ key, label }) => {
+        const items = RECIPES
+          .filter((r) => r.category === key)
+          .filter((r) => !q || r.title.toLowerCase().includes(q) ||
+            (r.ingredients || []).some((i) => i.toLowerCase().includes(q)))
+          .sort((a, b) => a.title.localeCompare(b.title));
+
+        const list = el("ul", { className: "list" });
+        items.forEach((r) => {
+          const link = el("a", {
+            href: "recipe.html?id=" + encodeURIComponent(r.id),
+            target: "_blank",
+            rel: "noopener",
+          }, [el("span", { textContent: r.title }), el("span", { className: "meta", textContent: r.time || "" })]);
+          list.append(el("li", {}, [link]));
+        });
+        if (!items.length) list.append(el("li", { className: "empty", textContent: q ? "No matches" : "No recipes yet" }));
+
+        sections.append(el("section", { id: key }, [el("h2", { textContent: label }), list]));
+      });
+    }
+
+    CATEGORIES.forEach(({ key, label }) =>
+      tabs.append(el("a", { href: "#" + key, textContent: label })));
+
+    document.getElementById("search").addEventListener("input", (e) => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>

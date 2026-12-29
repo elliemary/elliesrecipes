@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8553d">
+  <title>Recipe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="back" href="index.html">&larr; All recipes</a>
+    <h1 id="title"></h1>
+    <p class="recipe-meta" id="meta"></p>
+    <button class="wake" id="wake" hidden>Keep screen on</button>
+  </header>
+  <main class="recipe" id="content"></main>
+
+  <script src="recipes.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const recipe = RECIPES.find((r) => r.id === id);
+    const content = document.getElementById("content");
+
+    function el(tag, props = {}, children = []) {
+      const node = Object.assign(document.createElement(tag), props);
+      children.forEach((c) => node.append(c));
+      return node;
+    }
+
+    if (!recipe) {
+      document.getElementById("title").textContent = "Recipe not found";
+    } else {
+      document.title = recipe.title;
+      document.getElementById("title").textContent = recipe.title;
+      const category = CATEGORIES.find((c) => c.key === recipe.category);
+      document.getElementById("meta").textContent = [
+        category && category.label,
+        recipe.time,
+        recipe.servings && "Serves " + recipe.servings,
+      ].filter(Boolean).join(" · ");
+
+      const ingredients = el("ul", { className: "ingredients" });
+      (recipe.ingredients || []).forEach((text) => {
+        ingredients.append(el("li", {}, [el("label", {}, [
+          el("input", { type: "checkbox" }),
+          el("span", { textContent: text }),
+        ])]));
+      });
+
+      const steps = el("ol", { className: "steps" });
+      (recipe.steps || []).forEach((text) => {
+        const li = el("li", { textContent: text });
+        li.addEventListener("click", () => li.classList.toggle("done"));
+        steps.append(li);
+      });
+
+      content.append(
+        el("h2", { textContent: "Ingredients" }), ingredients,
+        el("h2", { textContent: "Steps" }),
+        el("p", { className: "hint", textContent: "Tap a step to mark it done." }), steps,
+      );
+      if (recipe.notes) content.append(el("h2", { textContent: "Notes" }), el("p", { textContent: recipe.notes }));
+    }
+
+    // Keep the phone screen awake while cooking (where supported)
+    const wakeBtn = document.getElementById("wake");
+    let lock = null;
+    if ("wakeLock" in navigator && recipe) {
+      wakeBtn.hidden = false;
+      wakeBtn.addEventListener("click", async () => {
+        if (lock) { await lock.release(); return; }
+        try {
+          lock = await navigator.wakeLock.request("screen");
+          wakeBtn.classList.add("on");
+          wakeBtn.textContent = "Screen staying on";
+          lock.addEventListener("release", () => {
+            lock = null;
+            wakeBtn.classList.remove("on");
+            wakeBtn.textContent = "Keep screen on";
+          });
+        } catch (e) { /* denied, e.g. low battery */ }
+      });
+    }
+  </script>
+</body>
+</html>
