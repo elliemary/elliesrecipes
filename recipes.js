@@ -17,7 +17,7 @@ const RECIPES = [
     steps: [
       "Preheat oven to 400F",
       "Place tin foil over cooking sheet and spray with olive oil",
-      "Pat dry thr salmon and place on cooking sheet.",
+      "Pat dry the salmon and place on cooking sheet.",
       "Rub about 1tsp olive oil on each filet",
       "Add a dash of salt and Garlic and Wine seasoning",
       "Finish with a squeeze of fresh lemon juice",
@@ -92,7 +92,7 @@ const RECIPES = [
     id: "tashas-filet-mignon",
     title: "Tasha's Filet Mignon",
     category: "main",
-    time: "",
+    time: "1-2 hr",
     servings: "",
     ingredients: [
       "Filet mignon",
