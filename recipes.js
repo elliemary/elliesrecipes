@@ -2,6 +2,29 @@
 // category must be one of: "main", "side", "dessert"
 const RECIPES = [
   {
+    id: "garlic-lemon-salmon",
+    title: "Garlic Lemon Salmon",
+    category: "main",
+    time: "20 min",
+    servings: "2"
+    ingredients: [
+      "2 Salmon Filets, 6 ounces each",
+      "2 tsp olive oil",
+      "dash of salt",
+      "dash of Melting Pot Garlic and Wine seasoning",
+      "lemon wedge",
+    ],
+    steps: [
+      "Preheat oven to 400F",
+      "Place tin foil over cooking sheet and spray with olive oil",
+      "Pat dry thr salmon and place on cooking sheet.",
+      "Rub about 1tsp olive oil on each filet",
+      "Add a dash of salt and Garlic and Wine seasoning",
+      "Finish with a squeeze of fresh lemon juice",
+      "Bake at 400F for 17 minutes",
+    ],
+  },
+  {
     id: "party-bbq-meatballs",
     title: "Party BBQ Meatballs",
     category: "main",
