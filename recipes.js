@@ -23,6 +23,7 @@ const RECIPES = [
       "Finish with a squeeze of fresh lemon juice",
       "Bake at 400F for 17 minutes",
     ],
+    notes: "Make sure internal temp reaches 145F at thickest point",
   },
   {
     id: "party-bbq-meatballs",
