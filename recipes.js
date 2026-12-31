@@ -6,7 +6,7 @@ const RECIPES = [
     title: "Garlic Lemon Salmon",
     category: "main",
     time: "20 min",
-    servings: "2"
+    servings: "2",
     ingredients: [
       "2 Salmon Filets, 6 ounces each",
       "2 tsp olive oil",
