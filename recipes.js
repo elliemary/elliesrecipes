@@ -68,7 +68,7 @@ const RECIPES = [
     id: "oatmeal-chocolate-chip-cookies",
     title: "Oatmeal Chocolate Chip Cookies",
     category: "dessert",
-    time: "11 min bake",
+    time: "30 min",
     servings: "",
     ingredients: [
       "3/4 cup Crisco",
